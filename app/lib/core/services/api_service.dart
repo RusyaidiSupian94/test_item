@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../config.dart';
+import '../../models/token_model.dart';
 import '../../models/user_model.dart';
 
 // Exception khas supaya page boleh memaparkan mesej error daripada API.
@@ -200,6 +201,18 @@ class ApiService {
     final body = _decode(response) as List;
     return body
         .map((item) => UserModel.fromJson(Map<String, dynamic>.from(item as Map)))
+        .toList();
+  }
+
+  // GET /api/tokens
+  // Endpoint ini memulangkan metadata token tanpa TokenHash.
+  Future<List<TokenModel>> getTokens() async {
+    final response = await _authorizedGet('/api/tokens');
+    _throwIfFailed(response);
+
+    final body = _decode(response) as List;
+    return body
+        .map((item) => TokenModel.fromJson(Map<String, dynamic>.from(item as Map)))
         .toList();
   }
 
