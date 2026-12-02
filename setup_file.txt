@@ -30,3 +30,13 @@ Step Untuk sqlLite3
 3 - then it will show list of tables
 4 - then can write query on it
 5 - to quit write command ".quit"
+
+
+
+RUN
+dotnet run --urls "http://0.0.0.0:5073"
+
+flutter run -d web-server \
+  --web-hostname 0.0.0.0 \
+  --web-port 5173 \
+  --dart-define=API_BASE_URL=https://scaling-space-invention-grjvrpjgrqw3969g-5073.app.github.dev/
