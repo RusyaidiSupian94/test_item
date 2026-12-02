@@ -1,3 +1,4 @@
+using Api.Models;
 namespace Api.DTOs.Auth;
 
 // Data refresh token yang selamat dipaparkan dalam dashboard.
@@ -7,4 +8,8 @@ public sealed record TokenResponse(
     int UserId,
     DateTime CreatedAt,
     DateTime ExpiresAt,
-    DateTime? RevokedAt);
+    DateTime? RevokedAt)
+{
+    public static TokenResponse From(RefreshToken token) =>
+        new(token.Id, token.UserId, token.CreatedAt, token.ExpiresAt, token.RevokedAt);
+}

@@ -52,18 +52,18 @@ class _TokensPageState extends State<TokensPage> {
         '${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}';
   }
 
-  String _status(TokenModel token) {
-    if (token.isRevoked) return 'Revoked';
-    if (token.expiresAt.isBefore(DateTime.now())) return 'Expired';
-    return 'Active';
-  }
+  //String _status(TokenModel token) {
+  //  if (token.isRevoked) return 'Revoked';
+  //  if (token.expiresAt.isBefore(DateTime.now())) return 'Expired';
+  //  return 'Active';
+  //}
 
-  Color _statusColor(BuildContext context, TokenModel token) {
-    if (_status(token) == 'Active') {
-      return Colors.green;
-    }
-    return Theme.of(context).colorScheme.error;
-  }
+  //Color _statusColor(BuildContext context, TokenModel token) {
+  //  if (_status(token) == 'Active') {
+  //    return Colors.green;
+  //  }
+  //  return Theme.of(context).colorScheme.error;
+  //}
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +108,7 @@ class _TokensPageState extends State<TokensPage> {
                     DataColumn(label: Text('User ID')),
                     DataColumn(label: Text('Dicipta')),
                     DataColumn(label: Text('Tamat')),
-                    DataColumn(label: Text('Status')),
+                    //DataColumn(label: Text('Status')),
                   ],
                   rows: _tokens
                       .map(
@@ -118,15 +118,15 @@ class _TokensPageState extends State<TokensPage> {
                             DataCell(Text(token.userId.toString())),
                             DataCell(Text(_formatDate(token.createdAt))),
                             DataCell(Text(_formatDate(token.expiresAt))),
-                            DataCell(
-                              Text(
-                                _status(token),
-                                style: TextStyle(
-                                  color: _statusColor(context, token),
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
+                            //DataCell(
+                            //  Text(
+                            //    _status(token),
+                            //    style: TextStyle(
+                            //      color: _statusColor(context, token),
+                            //      fontWeight: FontWeight.bold,
+                            //    ),
+                            //  ),
+                            //),
                           ],
                         ),
                       )
