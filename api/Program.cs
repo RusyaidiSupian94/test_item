@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -92,6 +93,35 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 
+// Swagger menjana dokumentasi dan UI untuk test endpoint API.
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Api",
+        Version = "v1",
+        Description = "Flutter authentication Web API"
+    });
+
+    // Definisi ini membolehkan Swagger menghantar Bearer JWT.
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Masukkan access JWT tanpa perkataan Bearer."
+    });
+
+    options.AddSecurityRequirement(document =>
+        new OpenApiSecurityRequirement
+        {
+            [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+        });
+});
+
 var app = builder.Build();
 
 // EnsureCreated sesuai untuk belajar kerana ia mencipta table secara automatik.
@@ -103,6 +133,15 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.UseCors("Flutter");
+
+// Swagger UI boleh dibuka di /swagger.
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Api v1");
+    options.RoutePrefix = "swagger";
+});
+
 app.UseAuthentication();
 app.UseAuthorization();
 

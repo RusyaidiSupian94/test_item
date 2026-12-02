@@ -155,3 +155,8 @@
 /workspaces/test_item/api/obj/Debug/net10.0/Api.pdb
 /workspaces/test_item/api/obj/Debug/net10.0/api.genruntimeconfig.cache
 /workspaces/test_item/api/obj/Debug/net10.0/ref/Api.dll
+/workspaces/test_item/api/bin/Debug/net10.0/Microsoft.OpenApi.dll
+/workspaces/test_item/api/bin/Debug/net10.0/Swashbuckle.AspNetCore.Swagger.dll
+/workspaces/test_item/api/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/workspaces/test_item/api/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/workspaces/test_item/api/obj/Debug/net10.0/Api.MvcApplicationPartsAssemblyInfo.cs
