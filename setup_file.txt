@@ -32,6 +32,16 @@ Step Untuk sqlLite3
 5 - to quit write command ".quit"
 
 
+Setup SMTP
+Smtp__Enabled=true
+Smtp__Host=smtp.gmail.com
+Smtp__Port=587
+Smtp__UseSsl=false
+Smtp__Username="your-email@gmail.com"
+Smtp__Password="your-16-digit-app-password"
+Smtp__FromEmail="your-email@gmail.com"
+Smtp__FromName="Flutter Auth Api"
+
 
 RUN
 dotnet run --urls "http://0.0.0.0:5073"
