@@ -4,6 +4,7 @@ using Api.Data;
 using Api.Models;
 using Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -20,6 +21,22 @@ var databaseDirectory = Path.Combine(
     builder.Environment.ContentRootPath,
     "data");
 Directory.CreateDirectory(databaseDirectory);
+
+// Data Protection key ring digunakan untuk encrypt/decrypt password SMTP.
+// Folder ini mesti kekal. Jika key hilang, password lama perlu disimpan semula.
+var dataProtectionKeyDirectory = Path.Combine(
+    databaseDirectory,
+    "keys");
+Directory.CreateDirectory(dataProtectionKeyDirectory);
+
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(dataProtectionKeyDirectory))
+    .SetApplicationName("Api");
+
+builder.Services.AddSingleton<IDataProtector>(serviceProvider =>
+    serviceProvider
+        .GetRequiredService<IDataProtectionProvider>()
+        .CreateProtector("Api.EmailConfig.SmtpPassword"));
 
 // Daftarkan EF Core dan SQLite.
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

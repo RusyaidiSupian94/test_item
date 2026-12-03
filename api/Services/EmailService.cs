@@ -1,8 +1,10 @@
+using System.Security.Cryptography;
 using Api.Data;
 using Api.Models;
 using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using MimeKit;
 
@@ -19,29 +21,42 @@ public interface IEmailService
         string htmlBody);
 }
 
-// EmailService mengambil host, port dan sender daripada table email_config.
-// SMTP password kekal dalam environment variable Smtp__Password.
+// EmailService mengambil config daripada table email_config.
+// Password database stored dalam bentuk encrypted Data Protection.
 public sealed class EmailService : IEmailService
 {
     private readonly ApplicationDbContext _db;
-    private readonly IConfiguration _configuration;
+    private readonly IDataProtector _passwordProtector;
 
     public EmailService(
         ApplicationDbContext db,
-        IConfiguration configuration)
+        IDataProtector passwordProtector)
     {
         _db = db;
-        _configuration = configuration;
+        _passwordProtector = passwordProtector;
     }
 
     public async Task<bool> IsConfiguredAsync()
     {
-        var configExists = await _db.EmailConfigs
+        var settings = await _db.EmailConfigs
             .AsNoTracking()
-            .AnyAsync(config => config.IsActive);
+            .SingleOrDefaultAsync(config => config.IsActive);
 
-        var password = _configuration["Smtp:Password"];
-        return configExists && !string.IsNullOrWhiteSpace(password);
+        if (settings is null ||
+            string.IsNullOrWhiteSpace(settings.SmtpPasswordEncrypted))
+        {
+            return false;
+        }
+
+        try
+        {
+            return !string.IsNullOrWhiteSpace(
+                _passwordProtector.Unprotect(settings.SmtpPasswordEncrypted));
+        }
+        catch (CryptographicException)
+        {
+            return false;
+        }
     }
 
     public async Task SendAsync(
@@ -60,11 +75,17 @@ public sealed class EmailService : IEmailService
                 "Tiada email_config aktif dalam database.");
         }
 
-        var password = _configuration["Smtp:Password"];
-        if (string.IsNullOrWhiteSpace(password))
+        string password;
+        try
+        {
+            password = _passwordProtector.Unprotect(
+                settings.SmtpPasswordEncrypted);
+        }
+        catch (CryptographicException exception)
         {
             throw new InvalidOperationException(
-                "Smtp__Password belum ditetapkan sebagai environment variable.");
+                "Password SMTP tidak boleh di-decrypt. Data Protection key mungkin berubah.",
+                exception);
         }
 
         var message = new MimeMessage();
@@ -90,8 +111,6 @@ public sealed class EmailService : IEmailService
         await client.AuthenticateAsync(
             settings.SmtpUsername,
             password);
-
-        // MailKit 5 menyediakan SendAsync(MimeMessage) sebagai extension method.
         await client.SendAsync(message);
         await client.DisconnectAsync(true);
     }

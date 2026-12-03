@@ -26,6 +26,9 @@ public sealed class EmailConfig
 
     [MaxLength(255)]
     public string SenderEmail { get; set; } = string.Empty;
+    
+    [MaxLength(2000)]
+    public string SmtpPasswordEncrypted { get; set; } = string.Empty;
 
     public bool IsActive { get; set; }
 
