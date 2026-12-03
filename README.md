@@ -1,7 +1,7 @@
 Step create devcontainer \
 1 - Create folder with name ".devcontainer" \
 2 - Create in folder ".devcontainer" file name "devcontainer.json", "Dockerfile" and "post-create.sh" \
-3 - Press "Ctrl + Shift + P", then search "Codespace: Rebuild Container" (this step need to run for new codespace) \
+3 - Press "Ctrl + Shift + P", then search "Codespace: Rebuild Container" (this step need to run for new codespace) 
 
 
 Step To Add Program in api folder \
@@ -12,7 +12,7 @@ Step To Add Program in api folder \
 5 - Run command "dotnet new webapi" \
 6 - Run command "dotnet restore" and "dotnet build" \
 7 - To run webapi is using command "dotnet run" \
-8 - The on url add "/weatherforecast" then it will show json "weatherforecast" \
+8 - The on url add "/weatherforecast" then it will show json "weatherforecast" 
 
 Step To Add  \
 1 - Check Flutter version using command in terminal, type "flutter --version" and "dart --version" \
@@ -23,14 +23,14 @@ Step To Add  \
 6 - Go to assign folder using command "cd folder_name" \
 7 - Run command "flutter create ." \
 8 - Run command "flutter run -d web-server --web-port 8080" \
-9 - Run command "flutter build web" \
+9 - Run command "flutter build web" 
 
 Step Untuk sqlLite3 \
 1 - untuk check data perlu using command sqlite3 databasename \
 2 - run 3 command ".headers on", ".mode column", and ".tables" \
 3 - then it will show list of tables \
 4 - then can write query on it \
-5 - to quit write command ".quit" \
+5 - to quit write command ".quit" 
 
 Setup SMTP \
 Smtp__Enabled=true \
@@ -40,11 +40,11 @@ Smtp__UseSsl=false \
 Smtp__Username="your-email@gmail.com" \
 Smtp__Password="your-16-digit-app-password" \
 Smtp__FromEmail="your-email@gmail.com" \
-Smtp__FromName="Flutter Auth Api" \
+Smtp__FromName="Flutter Auth Api" 
 
 
 RUN \
-dotnet run --urls "http://0.0.0.0:portnumber" \
+dotnet run --urls "http://0.0.0.0:portnumber" 
 
 flutter run -d web-server \
   --web-hostname 0.0.0.0 \
