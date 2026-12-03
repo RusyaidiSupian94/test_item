@@ -90,6 +90,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 // Register service yang digunakan oleh controller.
 builder.Services.AddSingleton<JwtService>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 

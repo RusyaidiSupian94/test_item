@@ -18,17 +18,23 @@ public sealed class AuthService
     private readonly IPasswordHasher<ApplicationUser> _passwordHasher;
     private readonly JwtService _jwtService;
     private readonly JwtSettings _jwtSettings;
+    private readonly IEmailService _emailService;
+    private readonly ILogger<AuthService> _logger;
 
     public AuthService(
         ApplicationDbContext db,
         IPasswordHasher<ApplicationUser> passwordHasher,
         JwtService jwtService,
-        JwtSettings jwtSettings)
+        JwtSettings jwtSettings,
+        IEmailService emailService,
+        ILogger<AuthService> logger)
     {
         _db = db;
         _passwordHasher = passwordHasher;
         _jwtService = jwtService;
         _jwtSettings = jwtSettings;
+        _emailService = emailService;
+        _logger = logger;
     }
 
     public async Task<AuthResult> RegisterAsync(RegisterRequest request)
@@ -75,6 +81,7 @@ public sealed class AuthService
         await _db.SaveChangesAsync();
 
         var response = await CreateAuthResponseAsync(user);
+        await TrySendWelcomeEmailAsync(user);
         return AuthResult.Created(response);
     }
 
@@ -201,6 +208,32 @@ public sealed class AuthService
             _jwtService.CreateAccessToken(user),
             rawRefreshToken,
             UserResponse.From(user));
+    }
+
+    private async Task TrySendWelcomeEmailAsync(ApplicationUser user)
+    {
+        // Email optional. Register tetap berjaya jika config belum lengkap.
+        if (!await _emailService.IsConfiguredAsync())
+        {
+            return;
+        }
+
+        try
+        {
+            await _emailService.SendAsync(
+                user.Email,
+                user.Name,
+                "Selamat datang ke Api",
+                "<h1>Selamat datang!</h1><p>Akaun awak berjaya didaftarkan.</p>");
+        }
+        catch (Exception exception)
+        {
+            // Jangan bocorkan SMTP password kepada Flutter.
+            _logger.LogError(
+                exception,
+                "Welcome email gagal dihantar kepada {Email}.",
+                user.Email);
+        }
     }
 
     private static string CreateRawRefreshToken() =>

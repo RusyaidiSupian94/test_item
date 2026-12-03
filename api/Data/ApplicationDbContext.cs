@@ -10,4 +10,5 @@ public class ApplicationDbContext(
     public DbSet<ApplicationUser> Users => Set<ApplicationUser>();
 
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<EmailConfig> EmailConfigs => Set<EmailConfig>();
 }
