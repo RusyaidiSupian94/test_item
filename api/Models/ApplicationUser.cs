@@ -4,7 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Api.Models;
 
-// Email unik supaya satu email tidak digunakan oleh dua akaun.
+// Table Users menyimpan identiti dan login user.
+// Maklumat profile tambahan berada dalam table profiles.
+[Table("Users")]
 [Index(nameof(Email), IsUnique = true)]
 public class ApplicationUser
 {
@@ -21,4 +23,7 @@ public class ApplicationUser
     public string PasswordHash { get; set; } = string.Empty;
 
     public DateTime CreatedAt { get; set; }
+
+    // One-to-one relationship: Users.Id = Profile.UserId.
+    public Profile? Profile { get; set; }
 }

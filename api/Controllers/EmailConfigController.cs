@@ -11,7 +11,7 @@ namespace Api.Controllers;
 // Demo configuration endpoint.
 // Production perlu tambah role Admin, bukan benarkan semua user login.
 [ApiController]
-[Route("api/email-config")]
+[Route("api/[controller]")]
 [Authorize]
 public sealed class EmailConfigController : ControllerBase
 {

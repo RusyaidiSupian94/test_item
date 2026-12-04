@@ -7,7 +7,7 @@ namespace Api.Controllers;
 
 // Endpoint test email untuk user yang sudah login.
 [ApiController]
-[Route("api/email")]
+[Route("api/[controller]")]
 [Authorize]
 public sealed class EmailController : ControllerBase
 {
@@ -66,7 +66,7 @@ public sealed class EmailController : ControllerBase
             _logger.LogError(exception, "SMTP gagal menghantar test email.");
             return StatusCode(500, new
             {
-                message = "Email gagal dihantar. Semak log API dan konfigurasi SMTP."
+                message = $"Email gagal dihantar. Semak log API dan konfigurasi SMTP.{exception.Message}"
             });
         }
     }

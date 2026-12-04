@@ -4,7 +4,7 @@ namespace Api.Controllers;
 
 // Controller tambahan untuk menguji sama ada API masih hidup.
 [ApiController]
-[Route("api/health")]
+[Route("api/[controller]")]
 public sealed class HealthController : ControllerBase
 {
     // GET /api/health

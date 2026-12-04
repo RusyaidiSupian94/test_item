@@ -80,6 +80,13 @@ public sealed class AuthService
         _db.Users.Add(user);
         await _db.SaveChangesAsync();
 
+        // Setiap user baru mendapat satu row profile yang menggunakan UserId.
+        _db.Profiles.Add(new Profile
+        {
+            UserId = user.Id,
+            Email = user.Email
+        });
+
         var response = await CreateAuthResponseAsync(user);
         await TrySendWelcomeEmailAsync(user);
         return AuthResult.Created(response);

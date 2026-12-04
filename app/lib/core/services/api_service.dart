@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../config.dart';
+import '../../models/profile_model.dart';
 import '../../models/token_model.dart';
 import '../../models/user_model.dart';
 
@@ -184,11 +185,74 @@ class ApiService {
     return response;
   }
 
+  Future<http.Response> _authorizedPut(
+    String path,
+    Map<String, dynamic> body,
+  ) async {
+    var response = await http.put(
+      _uri(path),
+      headers: _authHeaders,
+      body: jsonEncode(body),
+    );
+
+    if (response.statusCode == 401 && await refreshAccessToken()) {
+      response = await http.put(
+        _uri(path),
+        headers: _authHeaders,
+        body: jsonEncode(body),
+      );
+    }
+
+    return response;
+  }
+
   // GET /api/auth/me
   Future<UserModel> getMe() async {
     final response = await _authorizedGet('/api/auth/me');
     _throwIfFailed(response);
     return UserModel.fromJson(
+      Map<String, dynamic>.from(_decode(response) as Map),
+    );
+  }
+
+  // GET /api/profile
+  Future<ProfileModel> getProfile() async {
+    final response = await _authorizedGet('/api/profile');
+    _throwIfFailed(response);
+    return ProfileModel.fromJson(
+      Map<String, dynamic>.from(_decode(response) as Map),
+    );
+  }
+
+  // PUT /api/profile
+  Future<ProfileModel> updateProfile({
+    required String name,
+    DateTime? dateOfBirth,
+    String? address1,
+    String? address2,
+    String? address3,
+    String? postcode,
+    String? city,
+    String? state,
+    String? country,
+  }) async {
+    final response = await _authorizedPut(
+      '/api/profile',
+      {
+        'name': name,
+        'dateOfBirth': dateOfBirth?.toIso8601String(),
+        'address1': address1,
+        'address2': address2,
+        'address3': address3,
+        'postcode': postcode,
+        'city': city,
+        'state': state,
+        'country': country,
+      },
+    );
+
+    _throwIfFailed(response);
+    return ProfileModel.fromJson(
       Map<String, dynamic>.from(_decode(response) as Map),
     );
   }
@@ -207,7 +271,7 @@ class ApiService {
   // GET /api/tokens
   // Endpoint ini memulangkan metadata token tanpa TokenHash.
   Future<List<TokenModel>> getTokens() async {
-    final response = await _authorizedGet('/api/token');
+    final response = await _authorizedGet('/api/tokens');
     _throwIfFailed(response);
 
     final body = _decode(response) as List;

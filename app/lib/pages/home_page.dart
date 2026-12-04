@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/auth/auth_state.dart';
 import '../widgets/footer.dart';
 import 'dashboard_page.dart';
+import 'profile_page.dart';
 import 'tokens_page.dart';
 import 'users_page.dart';
 
@@ -30,6 +31,7 @@ class _HomePageState extends State<HomePage> {
       DashboardPage(auth: widget.auth),
       UsersPage(api: widget.auth.api),
       TokensPage(api: widget.auth.api),
+      ProfilePage(auth: widget.auth)
     ];
   }
 
@@ -87,6 +89,11 @@ class _HomePageState extends State<HomePage> {
             icon: Icon(Icons.key_outlined),
             selectedIcon: Icon(Icons.key),
             label: 'Tokens',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
       ),

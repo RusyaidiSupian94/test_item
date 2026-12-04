@@ -5,7 +5,7 @@ namespace Api.Models;
 
 // Configuration SMTP yang boleh berubah tanpa rebuild aplikasi.
 // Password SMTP sengaja tidak disimpan dalam table.
-[Table("email_config")]
+[Table("Email_Config")]
 public sealed class EmailConfig
 {
     [Key]
