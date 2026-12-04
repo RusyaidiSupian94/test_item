@@ -271,7 +271,7 @@ class ApiService {
   // GET /api/tokens
   // Endpoint ini memulangkan metadata token tanpa TokenHash.
   Future<List<TokenModel>> getTokens() async {
-    final response = await _authorizedGet('/api/tokens');
+    final response = await _authorizedGet('/api/token');
     _throwIfFailed(response);
 
     final body = _decode(response) as List;
