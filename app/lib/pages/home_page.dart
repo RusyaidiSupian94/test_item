@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-
+import 'package:flutter_svg/flutter_svg.dart';
 import '../core/auth/auth_state.dart';
 import '../widgets/footer.dart';
 import 'dashboard_page.dart';
@@ -40,7 +40,17 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       // Header ini kekal sama. Hanya content dalam IndexedStack berubah.
       appBar: AppBar(
-        title: const Text('My Application'),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children:[
+            SvgPicture.asset(
+              'assets/images/travelbuddylogo.svg',
+              height: 55,
+              width: 55,
+            ),
+          ],
+        ),
+        centerTitle: true,
         actions: [
           IconButton(
             tooltip: 'Logout',
